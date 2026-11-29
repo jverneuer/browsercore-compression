@@ -4,7 +4,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/jverneuer/browsercore-compression/ci.yml?label=ci)](https://github.com/jverneuer/browsercore-compression/actions/workflows/ci.yml)
 
 The synchronous `CompressionProvider` contract for the browsercore stack:
-gzip, deflate (zlib-wrapped + raw), and brotli in both directions, plus typed
+gzip, deflate (zlib-wrapped), and brotli in both directions, plus typed
 errors and the `content-encoding` token set. HTTP layers never import
 `node:zlib` directly, they call through this interface.
 
@@ -31,10 +31,10 @@ npm install @browsercore/compression
 ## Responsibility
 
 The `CompressionProvider` interface covers compression primitives (gzip,
-deflate zlib-wrapped + raw, and brotli) in both directions, plus a
-`decompress()` method that maps a `content-encoding` header token to the right
-decoder. All operations are synchronous and I/O-free, which keeps
-implementations unit-testable.
+deflate zlib-wrapped, and brotli) in both directions, plus raw-deflate
+decompression (`inflateRaw`) and a `decompress()` method that maps a
+`content-encoding` header token to the right decoder. All operations are
+synchronous and I/O-free, which keeps implementations unit-testable.
 
 `decompress()` specifies browser-tolerant `deflate` decoding: try the
 RFC-mandated zlib-wrapped form first and fall back to raw inflate, because
