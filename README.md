@@ -8,18 +8,19 @@ gzip, deflate (zlib-wrapped), and brotli in both directions, plus typed
 errors and the `content-encoding` token set. HTTP layers never import
 `node:zlib` directly, they call through this interface.
 
-**The interface is synchronous by design.** Any *synchronous* backend can
+The interface is synchronous by design. Any *synchronous* backend can
 implement it: the `node:zlib` adapter wired in
 [browsersmith](https://github.com/jverneuer/browsersmith)
 (`src/platform/compression/node/`), a wasm build with sync exports, or a test
 double. Async-native streaming APIs (`CompressionStream` /
-`DecompressionStream`, a.k.a. WebCompressionStream) **cannot** implement it:
-a Promise-based streaming API cannot be served from a sync method signature.
-Why sync? Because a Promise per compressed record would wreck the per-packet math. The canonical rationale lives in the design-decisions note shipped with
+`DecompressionStream`, a.k.a. WebCompressionStream) cannot implement it,
+because a Promise-based streaming API cannot be served from a sync method
+signature. Why sync? Because a Promise per compressed record would wreck the
+per-packet math. The rationale lives in the design-decisions note shipped with
 [`@browsercore/contracts` ≥ 0.2.6](https://github.com/jverneuer/browsercore-contracts/blob/main/docs/design-decisions.md).
 
 This package exports only the contract, tokens, typed errors, and utilities.
-zero `node:*` imports. The concrete `NodeZlibCompressionProvider` is wired in
+Zero `node:*` imports. The concrete `NodeZlibCompressionProvider` is wired in
 the browsersmith adapter.
 
 ## Install
@@ -41,7 +42,7 @@ RFC-mandated zlib-wrapped form first and fall back to raw inflate, because
 servers disagree on framing and browsers tolerate both.
 
 Higher layers compose exclusively through the `CompressionProvider` interface;
-the production HTTP implementations **never** call `node:zlib` directly,
+the production HTTP implementations never call `node:zlib` directly,
 browsersmith injects the adapter.
 
 ## Public API
