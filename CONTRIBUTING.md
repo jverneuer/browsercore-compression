@@ -32,4 +32,4 @@ Use the issue templates (**bug report / feature or idea / question**). Fields ar
 
 Pull requests run CI automatically (typecheck, lint, tests + coverage, build). Issues and PRs are open to everyone; no CLA, no signing.
 
-Looking for a first task? Check the [`good first issue`](https://github.com/jverneuer/browsercore-compression/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label.
+For a first task, check the [`good first issue`](https://github.com/jverneuer/browsercore-compression/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) label.
