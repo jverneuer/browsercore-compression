@@ -29,7 +29,10 @@ export type ContentEncoding = "gzip" | "deflate" | "br" | "identity";
  */
 export declare const SUPPORTED_ENCODINGS: readonly ContentEncoding[];
 /**
- * Pure compression primitive abstraction HTTP layers depend on.
+ * Pure compression primitive abstraction HTTP layers depend on — the
+ * canonical definition, re-exported from `@browsercore/contracts` so this
+ * package's surface IS that type: a member added to the contracts interface
+ * appears here without a local structural copy drifting out of sync.
  *
  * Every method takes and returns `Uint8Array` — never Node `Buffer`. All
  * operations are synchronous and I/O-free, which keeps them unit-testable —
@@ -37,35 +40,19 @@ export declare const SUPPORTED_ENCODINGS: readonly ContentEncoding[];
  * APIs (WebCompressionStream — CompressionStream/DecompressionStream)
  * cannot implement this interface. Canonical rationale:
  * @browsercore/contracts >= 0.2.6 (docs/design-decisions.md).
+ *
+ * `decompress()` selects the decoder from a {@link ContentEncoding} token:
+ *   - `gzip` → gunzip
+ *   - `deflate` → zlib-wrapped inflate first, raw inflate as fallback
+ *     (servers disagree on framing; browsers tolerate both)
+ *   - `br` → brotli decompress
+ *   - `identity` → no-op
+ *
+ * The parameter is the literal union by design: callers pass a token, not a
+ * raw header. An implementation may still accept a free-form
+ * `content-encoding` value and normalize it before dispatch — the browsersmith
+ * `node:zlib` adapter maps `x-gzip` to `gzip` and an empty value to `identity`
+ * — but that tolerance belongs to the implementation, not to this contract.
  */
-export interface CompressionProvider {
-    /** Compress `data` with gzip. */
-    gzip(data: Uint8Array): Uint8Array;
-    /** Decompress a gzip-encoded `data`. */
-    gunzip(data: Uint8Array): Uint8Array;
-    /** Compress `data` with zlib-wrapped deflate. */
-    deflate(data: Uint8Array): Uint8Array;
-    /** Decompress a zlib-wrapped deflate `data`. */
-    inflate(data: Uint8Array): Uint8Array;
-    /** Decompress a raw (headerless) deflate `data`. */
-    inflateRaw(data: Uint8Array): Uint8Array;
-    /** Compress `data` with brotli. */
-    brotliCompress(data: Uint8Array): Uint8Array;
-    /** Decompress a brotli-encoded `data`. */
-    brotliDecompress(data: Uint8Array): Uint8Array;
-    /**
-     * Decompress a body according to a `content-encoding` header value.
-     *
-     * Implements browser-tolerant decoding:
-     *   - `gzip` / `x-gzip` → gunzip
-     *   - `deflate` → try zlib-wrapped inflate first, fall back to raw inflate
-     *     (servers disagree on framing; browsers tolerate both)
-     *   - `br` → brotli decompress
-     *   - `identity` (or empty) → no-op
-     *
-     * @throws {UnsupportedEncodingError} on an unrecognized encoding token.
-     * @throws {DecompressionError} on a corrupt or truncated stream.
-     */
-    decompress(data: Uint8Array, encoding: ContentEncoding): Uint8Array;
-}
+export type { CompressionProvider } from "@browsercore/contracts";
 //# sourceMappingURL=types.d.ts.map

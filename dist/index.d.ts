@@ -14,7 +14,7 @@
  * only pure types, errors, and utilities with zero `node:*` imports.
  */
 export type { CompressionProvider } from "./types.js";
-export type { ContentEncoding } from "./types.js";
+export type { CompressionErrorOptions, ContentEncoding } from "./types.js";
 export { SUPPORTED_ENCODINGS } from "./types.js";
 export { CompressionError, DecompressionError, UnsupportedEncodingError, ensureCompressionError, } from "./errors.js";
 export { assertNever } from "./utils.js";
