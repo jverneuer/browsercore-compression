@@ -8,6 +8,8 @@
  * checks.
  */
 
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
 import type { CompressionProvider as ContractsCompressionProvider } from "@browsercore/contracts";
@@ -21,9 +23,17 @@ import { SUPPORTED_ENCODINGS, type CompressionProvider, type ContentEncoding } f
 type Exactly<A, B> = (<T>() => T extends A ? 1 : 2) extends <T>() => T extends B ? 1 : 2 ? true : false;
 
 describe("CompressionProvider", () => {
-    it("re-exports the canonical contracts type, not a structural copy", () => {
+    it("is assignable to and from the canonical contracts type", () => {
         const identical: Exactly<CompressionProvider, ContractsCompressionProvider> = true;
         expect(identical).toBe(true);
+    });
+
+    it("re-exports the contracts type in source instead of declaring a local interface", () => {
+        // `Exactly` above cannot tell a re-export from a structurally identical
+        // local declaration, so pin the source surface itself.
+        const source = readFileSync(new URL("../src/types.ts", import.meta.url), "utf8");
+        expect(source).toContain('export type { CompressionProvider } from "@browsercore/contracts";');
+        expect(source).not.toMatch(/interface\s+CompressionProvider\b/);
     });
 });
 
