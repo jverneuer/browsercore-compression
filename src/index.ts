@@ -15,7 +15,7 @@
  */
 
 export type { CompressionProvider } from "./types.js";
-export type { ContentEncoding } from "./types.js";
+export type { CompressionErrorOptions, ContentEncoding } from "./types.js";
 export { SUPPORTED_ENCODINGS } from "./types.js";
 
 export {

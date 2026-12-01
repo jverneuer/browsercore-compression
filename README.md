@@ -39,7 +39,10 @@ synchronous and I/O-free, which keeps implementations unit-testable.
 
 `decompress()` specifies browser-tolerant `deflate` decoding: try the
 RFC-mandated zlib-wrapped form first and fall back to raw inflate, because
-servers disagree on framing and browsers tolerate both.
+servers disagree on framing and browsers tolerate both. Its parameter is a
+`ContentEncoding` token; an implementation that accepts a raw
+`content-encoding` header value may normalize `x-gzip` and an empty value
+before dispatch.
 
 Higher layers compose exclusively through the `CompressionProvider` interface;
 the production HTTP implementations never call `node:zlib` directly,
@@ -65,6 +68,7 @@ const plain = provider.decompress(body, "gzip");
 | `CompressionProvider` | interface | Synchronous compression-primitive abstraction higher layers depend on; async-native streaming APIs cannot implement it. Re-exported from `@browsercore/contracts`, which owns the canonical definition |
 | `ContentEncoding` | literal union | `gzip \| deflate \| br \| identity` |
 | `SUPPORTED_ENCODINGS` | const array | Runtime list of supported tokens (includes the no-op `identity`) |
+| `CompressionErrorOptions` | interface | Options for the typed errors; carries an optional `cause` |
 | `CompressionError` | class | Base typed error; provides `cause` |
 | `UnsupportedEncodingError` | class | Unrecognized `content-encoding` token |
 | `DecompressionError` | class | Corrupt / truncated / wrongly-framed stream |
