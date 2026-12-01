@@ -62,7 +62,7 @@ const plain = provider.decompress(body, "gzip");
 
 | Export | Kind | Purpose |
 | --- | --- | --- |
-| `CompressionProvider` | interface | Synchronous compression-primitive abstraction higher layers depend on; async-native streaming APIs cannot implement it |
+| `CompressionProvider` | interface | Synchronous compression-primitive abstraction higher layers depend on; async-native streaming APIs cannot implement it. Re-exported from `@browsercore/contracts`, which owns the canonical definition |
 | `ContentEncoding` | literal union | `gzip \| deflate \| br \| identity` |
 | `SUPPORTED_ENCODINGS` | const array | Runtime list of supported tokens (includes the no-op `identity`) |
 | `CompressionError` | class | Base typed error; provides `cause` |
@@ -75,7 +75,7 @@ const plain = provider.decompress(body, "gzip");
 
 ```
 @browsercore/compression
-  (no runtime dependencies, zero node:* imports)
+  (@browsercore/contracts — type-only; zero node:* imports)
 ```
 
 The `node:zlib` implementation (`NodeZlibCompressionProvider`) lives in the

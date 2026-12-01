@@ -50,5 +50,8 @@
     },
     "engines": {
         "node": ">=26.0.0"
+    },
+    "dependencies": {
+        "@browsercore/contracts": "^0.2.11"
     }
 }
